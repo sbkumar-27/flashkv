@@ -391,6 +391,8 @@ public final class FlashKVTest {
         assertShownAs(new byte[] {0x1b, '[', '2', 'J'}, "(4 bytes) 0x1b5b324a");
         assertShownAs(new byte[64], "(64 bytes) 0x" + "00".repeat(64));
         assertShownAs(new byte[65], "(65 bytes) 0x" + "00".repeat(64) + "...");
+        assertShownAs(new byte[] {(byte) 0xff, 'A'}, "(2 bytes) 0xff41");
+        assertShownAs(new byte[] {0x7f}, "(1 bytes) 0x7f");
     }
 
     private static void assertShownAs(byte[] value, String expected) throws Exception {
